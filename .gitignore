@@ -1,0 +1,10 @@
+# Amtliche Lehrplan-PDFs werden über scripts/download_curricula.sh geladen
+# (Rechte: SMK/LASUB, siehe NOTICE.md) – daher nicht versionieren:
+curriculum/*.pdf
+
+# LaTeX-Artefakte
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz

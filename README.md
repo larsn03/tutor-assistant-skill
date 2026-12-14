@@ -23,7 +23,8 @@ scripts/download_curricula.sh     lädt/aktualisiert die Lehrplan-PDFs aus der L
 ## SETUP: Lehrpläne holen
 
 Die sechs amtlichen Lehrplan-PDFs sind aus urheberrechtlichen Gründen nicht
-Bestandteil dieses Repositions. Einmalig ausführen:
+Bestandteil dieses Repositories. Nur wenn sie in `curriculum/` fehlen, einmalig
+ausführen (vorhandene PDFs werden übersprungen; `--force` erzwingt Neuladen):
 
 ```bash
 ./scripts/download_curricula.sh
@@ -44,10 +45,11 @@ einen eigenen Realschul-Lehrplan führt die LPDB nicht mehr.
 
 ## Materialregeln des Skills
 
-- Ausgabe auf Deutsch, als LaTeX (Pakete: `mhchem`, `siunitx`, `tasks`, `amsmath`)
+- Ausgabe auf Deutsch, als LaTeX; vorgegebenes Standard-Template (`scrarticle`,
+  `minted`, …, siehe `SKILL.md`), ergänzt um `mhchem`, `siunitx`, `tasks` wo nötig
 - Aufgaben **ohne** Schwierigkeitsgrad und **ohne** BE-Angabe
 - **Immer Musterlösungen am Ende**, mit knappem Rechenweg
-- Kompilieren mit `latexmk -pdf` (LaTeX-Installation vorausgesetzt)
+- Kompilieren mit `latexmk -pdf -shell-escape` (minted braucht `-shell-escape`)
 
 ## Lizenz
 

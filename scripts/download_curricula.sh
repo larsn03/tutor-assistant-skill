@@ -23,6 +23,10 @@ for entry in "${entries[@]}"; do
   IFS=: read -r name id code <<< "$entry"
   out="curriculum/${name}.pdf"
   url="https://www.schulportal.sachsen.de/lplandb/lehrplan/file/${id}/${code}"
+  if [ -s "$out" ] && head -c 5 "$out" | grep -q "%PDF"; then
+    echo ">> $name – vorhanden, übersprungen (nur bei --force neu laden)"
+    [ "${1:-}" = "--force" ] || continue
+  fi
   echo ">> $name"
   tmp="$(mktemp)"
   if curl -fsSL -A "$UA" -o "$tmp" "$url" && head -c 5 "$tmp" | grep -q "%PDF"; then

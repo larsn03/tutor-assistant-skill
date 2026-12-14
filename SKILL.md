@@ -28,8 +28,11 @@ Erstellt Lehrplan-konformes Übungsmaterial auf LaTeX-Basis für die Klassen 5�
    - Kompakte Inhaltsüberblicke: `summaries/` (`gy_mathematik.md`,
      `gy_physik.md`, `gy_chemie.md`, `os_mathematik.md`, `os_physik.md`,
      `os_chemie.md`).
-   - Bei Detailbedarf Original-PDF aus `curriculum/` lesen, z. B.:
+   - Bei Detailbedarf Original-PDFs aus `curriculum/` lesen, z. B.:
      `pdftotext -layout curriculum/lp_os_physik_2025.pdf - | awk '/Klassenstufe 8/,/Klassenstufe 9/'`
+   - Die PDFs liegen in `curriculum/`; fehlen sie (z. B. nach frischem Klon),
+     einmalig `scripts/download_curricula.sh` ausführen – das Skript nur bei
+     fehlenden PDFs starten, vorhandene werden nicht überschrieben.
    - Material immer an die verbindlichen Lernziele/-inhalte und Zeitrichtwerte
      des passenden Lernbereichs anlehnen; Niveau der Zielstufe
      (Begegnung → … → Beherrschen) beachten.
@@ -67,19 +70,55 @@ Erstellt Lehrplan-konformes Übungsmaterial auf LaTeX-Basis für die Klassen 5�
 
 ## LaTeX-Ausgabe
 
+**Standard-Template – jede neue Materialdatei beginnt exakt so**
+(`\title` = Materialart, `\subtitle` = Fach/Klassenstufe/Thema, `\date{}` leer
+lassen; bei Bedarf im Kopf ergänzen: `[version=4]{mhchem}` für Chemieformeln,
+`siunitx` für Einheiten, `tasks` für mehrspaltige Aufgabenteile, `amssymb`;
+Abbildungen gehören nach `bilder/` neben der `.tex`, sonst `\graphicspath`
+anpassen):
+
+```latex
+\documentclass[11pt,a4paper]{scrarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage[left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{bilder/}}
+\usepackage{float}
+\usepackage{minted}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{dirtree}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+
+\begin{document}
+	
+	
+\title{}
+\subtitle{}
+\date{}
+
+\maketitle
+
+\end{document}
+```
+
 - Wenn die Nutzerin/ein Nutzer eine Datei nennt → dorthin schreiben.
   Sonst sinnvoll benannt im aktuellen Arbeitsverzeichnis speichern,
   z. B. `aufgaben_kl8_os-mathe_termumformungen.tex`.
-- Prämambel-Vorlage: `article`-Klasse, `babel`/`ngerman`, `fontenc`/`inputenc`
-  (bei `pdflatex`) oder `xelatex`/`lualatex`; verfügbare Pakete:
-  `mhchem` (`\ce{...}` für Formelgleichungen), `siunitx` (Einheiten),
-  `tasks` (mehrspaltige Aufgabenteile), `amsmath`, `amssymb`, `graphicx`.
-- Musterlösung als `\section*{Musterlösungen}` bzw. ` solutions`-Abschnitt am
-  Dokumentende; auf Wunsch `answers`-Umgebung (task/`solution`), sonst einfache
-  Section.
-- Nach dem Schreiben mit `latexmk -pdf` (alternativ `pdflatex`) kompilieren,
-  sofern gewünscht oder Teil des Auftrags („PDF erstellen“); Fehler beheben,
-  bis die Datei durchläuft. Auf Wunsch `\answersfalse`-Hinweis geben.
+- Musterlösung als `\section*{Musterlösungen}` am Dokumentende (nach dem
+  eigentlichen Material, vor `\end{document}`).
+- Nach dem Schreiben mit `latexmk -pdf -shell-escape` kompilieren
+  (`minted` im Template benötigt `-shell-escape`), sofern gewünscht oder Teil
+  des Auftrags ("PDF erstellen"); Fehler beheben, bis die Datei durchläuft.
 - Chemiereaktionen immer mit `\ce{...}` (mhchem), Einheiten mit `\SI`/`\si`
   (siunitx).
 
@@ -93,7 +132,9 @@ Erstellt Lehrplan-konformes Übungsmaterial auf LaTeX-Basis für die Klassen 5�
 - `examples/` – leeres Eingabeverzeichnis für eigenes Material der
   Nutzerin/des Nutzers; beim Befüllen automatisch als Vorbild nutzen
 - `scripts/download_curricula.sh` – lädt/aktualisiert die PDFs aus der
-  Sächsischen Lehrplandatenbank (https://www.schulportal.sachsen.de/lplandb/)
+  Sächsischen Lehrplandatenbank (https://www.schulportal.sachsen.de/lplandb/).
+  **Nur ausführen, wenn PDFs in `curriculum/` fehlen** (das Skript überspringt
+  vorhandene Dateien ohnehin, aber: kein unnötiges Nachladen).
 
 ## Bei Unklarheiten
 
